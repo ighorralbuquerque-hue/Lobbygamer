@@ -7,17 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q Lobbygamer-main.zip
-      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Descompactar projeto
+        run: unzip -q Lobbygamer-main.zip
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - run: gradle -p S21FELobby assembleDebug --no-daemon
+      - name: Compilar
+        run: gradle -p S21FELobby assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: S21FE-Lobby-apk
